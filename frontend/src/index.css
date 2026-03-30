@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root{
+  --pc:#ffb74d;
+  --sc:#E67A2E;
+  --bb:#3A2A21;
+  --bgm:#1A1410;
+  --bgh:#2A1F18;
+  --text-main:#ffffff;
+}
+
+body{
+  min-height:100vh;
+  background: #1A1410;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: none;     /* Firefox */
+}
