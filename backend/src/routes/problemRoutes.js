@@ -20,7 +20,7 @@ problemRouter.delete('/delete/:id', adminAuth, deleteProblem)
 problemRouter.get('/allProblem', userAuth, getAllProblem)
 
 // //get the problem both user and admin
-problemRouter.get('/problem/:id', userAuth, getProblem)
+problemRouter.get('/:id', userAuth, getProblem)
 
 // //get solved problem both user and admin
 problemRouter.get('/user/:id/solved', userAuth, getSolvedProblem)

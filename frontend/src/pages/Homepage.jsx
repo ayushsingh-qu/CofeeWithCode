@@ -1,192 +1,104 @@
-import React from 'react'
+import React from "react";
 import { useState } from "react";
-import { Plus, Trash2, Flame, CheckCircle, ArrowRight, CircleCheck} from "lucide-react";
+import {Flame,ArrowRight,Trophy,BookOpen,Clock3,Target,Sparkles,Code2} from "lucide-react";
+import StatsCard from "../components/StatsCard";
+import NavList from "../components/NavList";
+import Footer from "./Footer";
+import CourseCard from "../components/CourseCard";
+import Todo from "../components/Todo";
+import { NavLink } from "react-router";
 
-const Streak = ({ days = 0 }) => {
-  return (
-    <div className="
-      flex items-center gap-4 
-      bg-(--bg-head)/80 backdrop-blur-xl
-      border-4 border-(--bb)
-      px-4 py-2 rounded-2xl 
-      shadow-lg hover:shadow-orange-500/20
-      text-[#F5EDE6] 
-      hover:border-(--sc) transition duration-300
-      w-55 h-25
-    ">
-
-
-      <div className="
-        flex items-center justify-center
-        bg-orange-500/10 
-        p-3 rounded-xl
-      ">
-        <Flame size={28} className="text-orange-500" />
-      </div>
-
-
-      <div className="flex flex-col leading-tight">
-        <span className="text-sm text-gray-400">
-          Current Streak
-        </span>
-
-        <span className="text-2xl font-bold tracking-wide">
-          {days} Days
-        </span>
-      </div>
-
-    </div>
-  );
-};
-
-const ProblemSolvedCounter = ({ solved = 0 }) => {
+const HeroSection = () => {
   return (
     <div
-      className="
-      flex items-center gap-4 
-      bg-(--bg-head)/80 backdrop-blur-xl
-      border-4 border-(--bb)
-      px-4 py-2 rounded-2xl 
-      shadow-lg hover:shadow-orange-500/20
-      text-[#F5EDE6] 
-       hover:border-(--sc) transition duration-300
-      w-55 h-25
-    "
-    >
+      className="relative overflow-hidden rounded-3xl shadow-2xl p-6 md:p-8 "
+      style={{ background: "var(--bg-card)" }}>
 
-      <div
-        className="
-        flex items-center justify-center
-        bg-green-500/10 
-        p-2 rounded-xl
-      "
-      >
-        <CheckCircle size={28} className="text-green-500" />
-      </div>
+      <div className="relative z-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-(--primary-color)/10 text-(--primary-color) text-sm mb-4">
+          <Sparkles size={16} />
+          Daily Coding Growth
+        </div>
 
-      {/* Text Section */}
-      <div className="flex flex-col leading-tight">
-        <span className="text-sm text-gray-400">
-          Problems Solved
-        </span>
+        <h1 className="text-3xl md:text-5xl font-bold text-(--text-title) leading-tight">
+          Learn. Code. <br />
+          <span className="text-(--primary-color)">Dominate DSA.</span>
+        </h1>
 
-        <span className="text-2xl font-bold tracking-wide">
-          {solved}
-        </span>
+        <p className="text-(--text-body) mt-4 max-w-2xl">
+          Practice curated coding problems, track progress, and improve
+          consistency with daily challenges.
+        </p>
+
+        <div className="flex gap-3 mt-6 flex-wrap">
+          <NavLink to={'/practice'}>
+           <button className="px-5 py-3 rounded-xl bg-(--primary-color) cursor-pointer text-black font-semibold hover:scale-105 transition">
+            Start Solving
+          </button>
+          </NavLink>
+          
+        <NavLink to={'/learn'}>
+         <button className="px-5 py-3 rounded-xl border border-(--base-border) text-(--text-heading) cursor-pointer hover:border-(--primary-color) transition">
+            Explore Courses
+          </button>
+        </NavLink>
+          
+        </div>
       </div>
     </div>
   );
 };
 
+
 const ProblemOfTheDay = () => {
+
   return (
-    <div className="
-      w-1/2 h-28
-      flex items-center justify-between
-      px-6 
-      bg-(--bg-head)/80 backdrop-blur-xl
-      border-4 border-(--bb)
-      rounded-2xl shadow-lg
-      hover:shadow-orange-500/20
-      hover:border-(--sc) transition duration-300
-      text-[#F5EDE6]
-    ">
-
-
-      <div className="flex flex-col">
-        <span className="text-sm text-gray-400">
-          Problem of the Day
-        </span>
-
-        <span className="text-lg font-semibold">
+    <div
+      className="rounded-2xl shadow-2xl p-5 flex items-center justify-between gap-4"
+      style={{ background: "var(--bg-card)" }}>
+      <div>
+        <p className="text-sm text-(--text-muted)">Problem of the Day</p>
+        <h2 className="text-xl font-bold text-(--text-title)">
           Two Sum Variant
-        </span>
+        </h2>
+        <p className="text-sm text-(--text-body) mt-1">
+          Arrays • Hashing • Easy
+        </p>
       </div>
 
-      <button className="
-        flex items-center gap-2
-        bg-orange-500/10 
-        hover:bg-orange-500/20
-        text-orange-400
-        px-4 py-2 rounded-xl
-        transition
-      ">
+      <button className="px-4 py-2 rounded-xl bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 transition flex items-center gap-2">
         Solve
         <ArrowRight size={18} />
       </button>
-
     </div>
   );
 };
 
-const StickyNotes = () => {
-  const [notes, setNotes] = useState([
-    { id: 1, text: "Start coding ☕" },
-  ]);
 
-  const addNote = () => {
-    const newNote = {
-      id: Date.now(),
-      text: "",
-    };
-    setNotes([newNote, ...notes]);
-  };
-
-  const updateNote = (id, value) => {
-    setNotes(notes.map(note =>
-      note.id === id ? { ...note, text: value } : note
-    ));
-  };
-
-  const deleteNote = (id) => {
-    setNotes(notes.filter(note => note.id !== id));
-  };
+const RecentQuestion = () => {
+  const data = [
+    "Binary Search Basics",
+    "Reverse Linked List",
+    "Valid Parentheses",
+  ];
 
   return (
-    <div className="h-100 w-150 backdrop-blur-2xl shadow-2xl border-4 border-(--bb) px-4 py-2  rounded-2xl">
+    <div
+      className="rounded-2xl shadow-2xl p-5 h-full"
+      style={{ background: "var(--bg-card)" }}
+    >
+      <h2 className="text-xl font-semibold text-(--text-title) border-l-4 border-(--primary-color) pl-4 mb-5">
+        Recent Questions
+      </h2>
 
-
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-semibold text-(--sc)">
-          Sticky Notes
-        </h1>
-
-        <button
-          onClick={addNote}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl 
-          bg-(--sc) hover:bg-(--sc)/75 text-white shadow-md transition"
-        >
-          <Plus size={18} />
-          Add Note
-        </button>
-      </div>
-
-      <div className=" overflow-y-scroll h-80 no-scrollbar">
-        {notes.map(note => (
+      <div className="space-y-3">
+        {data.map((item, i) => (
           <div
-            key={note.id}
-            className="relative p-4 rounded-2xl 
-            bg-[#2a1f18]/60 backdrop-blur-xl 
-            border-2 border-(--bb) 
-            shadow-[0_8px_30px_rgba(0,0,0,0.4)]
-            hover:border-(--sc) transition duration-300 mt-2 w-full"
+            key={i}
+            className="flex items-center justify-between rounded-xl px-4 py-3 bg-white/3 hover:bg-white/5 transition"
           >
-
-            <button
-              onClick={() => deleteNote(note.id)}
-              className="absolute top-3 right-3 text-[#d6bfa7] hover:text-red-400"
-            >
-              <Trash2 size={18} />
-            </button>
-
-
-            <textarea
-              value={note.text}
-              onChange={(e) => updateNote(note.id, e.target.value)}
-              placeholder="Write something..."
-              className="w-full h-10 bg-transparent outline-none resize-none 
-              text-[#f5e6d3] placeholder-[#a68b76] gap-5"
-            />
+            <span className="text-(--text-body)">{item}</span>
+            <ArrowRight size={16} className="text-(--text-muted)" />
           </div>
         ))}
       </div>
@@ -194,185 +106,91 @@ const StickyNotes = () => {
   );
 };
 
-const MiniTodo = () => {
-  const [todos, setTodos] = useState([
-    { id: 1, text: "Solve POTD 🚀", done: false },
-  ]);
 
-  const [input, setInput] = useState("");
-
-  const addTodo = () => {
-    if (!input.trim()) return;
-
-    const newTodo = {
-      id: Date.now(),
-      text: input,
-      done: false,
-    };
-
-    setTodos([newTodo, ...todos]);
-    setInput("");
-  };
-
-  const toggleTodo = (id) => {
-    setTodos(
-      todos.map(todo =>
-        todo.id === id ? { ...todo, done: !todo.done } : todo
-      )
-    );
-  };
-
-  const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id));
-  };
-
+const Explore = () => {
   return (
-    <div className="h-100 w-150 backdrop-blur-2xl shadow-2xl border-4 border-(--bb) px-4 py-2 rounded-2xl">
+    <div
+      className="rounded-2xl shadow-2xl p-5"
+      style={{ background: "var(--bg-card)" }}
+    >
+      <div className="flex justify-between items-center mb-5">
+        <h2 className="text-2xl font-semibold text-(--text-title)">
+          Featured Courses
+        </h2>
 
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-semibold text-(--sc)">
-          Todo List
-        </h1>
-
-        <button
-          onClick={addTodo}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl 
-          bg-(--sc) hover:bg-(--sc)/75 text-white shadow-md transition"
-        >
-          <Plus size={18} />
-          Add
+        <button className="text-(--primary-color) text-sm hover:underline">
+          View All
         </button>
       </div>
 
-      {/* Input */}
-      <input
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder="Add a task..."
-        className="w-full mb-3 px-3 py-2 rounded-xl 
-        bg-[#2a1f18]/60 border border-(--bb)
-        text-[#f5e6d3] placeholder-[#a68b76]
-        outline-none"
-      />
-
-      <div className="overflow-y-scroll h-64 no-scrollbar">
-        {todos.map(todo => (
-          <div
-            key={todo.id}
-            className="flex items-center justify-between
-            p-3 rounded-xl mt-2
-            bg-[#2a1f18]/60 backdrop-blur-xl 
-            border-2 border-(--bb)
-            shadow-[0_6px_20px_rgba(0,0,0,0.4)]
-            hover:border-(--sc) transition"
-          >
-
-            <div className="flex items-center gap-3">
-
-
-              <button
-                onClick={() => toggleTodo(todo.id)}
-                className={`p-1 rounded-[50%] border 
-                ${todo.done
-                    ? "bg-green-500 border-green-500"
-                    : "border-gray-400"}`}
-              >
-               
-                {todo.done &&  <CircleCheck size={10}  color="white" className=' text-white'/>}
-              </button>
-
-              <span
-                className={`text-[#f5e6d3] ${todo.done ? "line-through opacity-50" : ""
-                  }`}
-              >
-                {todo.text}
-              </span>
-            </div>
-
-            <button
-              onClick={() => deleteTodo(todo.id)}
-              className="text-[#d6bfa7] hover:text-red-400"
-            >
-              <Trash2 size={18} />
-            </button>
-          </div>
-        ))}
+      <div className="flex gap-5 overflow-x-auto no-scrollbar pb-2">
+        <CourseCard />
       </div>
     </div>
   );
 };
 
-const RecentQuestion = ()=>{
-  return(
-  <>
-    <div className='h-100 mt-10  items-center justify-center mx-auto backdrop-blur-2xl shadow-2xl border-4 border-(--bb) px-4 py-2 rounded-2xl'>
-      <div className='flex w-full py-2 px-4'>
-         <h1 className=' text-2xl font-semibold text-(--sc)'>Recent Questions</h1>
-      </div>
-       
-    </div>
-  </>)
-}
-
-const CourseCard = ()=>{
-  return(
-  <>
-  <div className=' h-70 w-70 shrink-0 shadow-sm m-3 p-3 border-4 rounded-3xl border-(--bb) hover:border-(--sc) transition duration-300'>
-     
-       <h1>hiii</h1>
-  </div>
-  </>
-  )
-
-}
-
-const Explore = ()=>{
-  return(
-  <>
-    <div className='h-100 mt-10  items-center justify-center mx-auto backdrop-blur-2xl shadow-2xl border-4 border-(--bb) px-4 py-2 rounded-2xl'>
-      <div className='flex w-full py-2 px-4'>
-         <h1 className=' text-2xl font-semibold text-(--sc)'>Featured</h1>
-      </div>
-       <div className='flex gap-5 overflow-x-scroll no-scrollbar '>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-        <CourseCard/>
-       </div>
-    </div>
-  </>)
-}
-
+/* ---------- HOME ---------- */
 const Homepage = () => {
+  const dashboardCards = [
+  {
+    icon: Code2,
+    title: "Problems Solved",
+    value: "248",
+    subtitle: "Solved across all topics",
+    trend: "+12 this week",
+  },
+  {
+    icon: Trophy,
+    title: "Contest Rating",
+    value: "1,842",
+    subtitle: "Global rank improving",
+    trend: "+95 pts",
+  },
+  {
+    icon: Clock3,
+    title: "Study Time",
+    value: "36 hrs",
+    subtitle: "Coding practice this month",
+    trend: "+6 hrs",
+  },
+  {
+    icon: Flame,
+    title: "Daily Streak",
+    value: "27 Days",
+    subtitle: "Keep consistency alive",
+    trend: "🔥 Active",
+  },
+];
+
   return (
-    <div>
-      <div className=' flex gap-10 justify-between items-center w-full p-5 '>
-        <Streak days={10} />
-        <ProblemOfTheDay />
-        <ProblemSolvedCounter solved={30} />
-      </div>
-      <div className=' flex justify-evenly '>
-        <StickyNotes />
-        <MiniTodo />
+    <div className="px-4 md:px-6 py-6 space-y-6">
+      <ProblemOfTheDay />
+      <HeroSection />
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {dashboardCards.map((card, index) => (
+          <StatsCard
+            key={index}
+            icon={card.icon}
+            title={card.title}
+            value={card.value}
+            subtitle={card.subtitle}
+            trend={card.trend}
+          />
+        ))}
       </div>
 
-      <div className=' '>
-        <RecentQuestion/>
-        <Explore/>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <RecentQuestion />
+        <Todo />
       </div>
 
-      <div className=' '>
-      
-      </div>
+      <Explore />
 
     </div>
-  )
-}
+  );
+};
 
-export default Homepage
+export default Homepage;

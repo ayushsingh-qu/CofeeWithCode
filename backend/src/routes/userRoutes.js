@@ -7,20 +7,26 @@ const AuthRouter = express.Router()
 
 //register user
  AuthRouter.post('/register' , register);
+
 //login
 AuthRouter.post('/login',login)
+
 //logout
 AuthRouter.post('/logout',userAuth, logout);
-// get profile
+
+// get profile 
 AuthRouter.get('/profile',userAuth,profile);
+
 //admin register
 AuthRouter.post('/admin',adminAuth,adminRegister);
+
 //user profile delete
-AuthRouter.delete('deleteProfile',userAuth,deleteProfile)
+AuthRouter.delete('deleteProfile',userAuth,deleteProfile);
+
 //login se pahle user ko check karna
 AuthRouter.get('/check',userAuth,(req,res)=>{
   try{
-    let isAuthenticated=true
+    let isAuthenticated=true  
     const {token} = req.cookies
     if(!token){
       isAuthenticated=false

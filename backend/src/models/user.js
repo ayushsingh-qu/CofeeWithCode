@@ -17,13 +17,6 @@ const userSchema = new Schema({
     maxLength:15
   },
 
-  age:{
-    type:Number,
-    min:10,
-    max:90,
-    
-  },
-
   gender:{
     type:String,
     lowerCase:true,
@@ -47,7 +40,8 @@ const userSchema = new Schema({
   role:{
    type:String,
    enum:['user','admin'],
-   default:'user'
+   default:'user',
+   lowerCase:true
   },
 
   problemSolved:{

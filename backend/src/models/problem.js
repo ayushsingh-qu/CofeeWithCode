@@ -18,12 +18,13 @@ const problemSchema = new Schema({
   difficulty:{
     type:String,
     required:true,
-    enum:['easy','medium','hard']
+    enum:['easy','medium','hard'],
+    lowerCase:true
   },
   
 
   tags:{
-    type:String,
+    type:[String],
     required:true,
     enum:['array','linkedList','dp','graph','pointer',]
   },

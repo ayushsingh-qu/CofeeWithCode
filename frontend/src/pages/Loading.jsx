@@ -19,7 +19,7 @@ import React from 'react'
 
        <span 
          style={{ color: '#fff', fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.5px' }}>
-         git<span style={{ color: '#e8441a' }}>Code</span>
+         Coffee<span style={{ color: '#e8441a' }}>With</span>Code
        </span>
     </div>
     

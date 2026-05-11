@@ -8,7 +8,7 @@ const userAuth = async (req,res,next)=>{
      if (!token) {
      req.result = null;
     return next();
-  }
+  }     
     
     const data = jwt.verify(token, process.env.AUTH_KEY)
     const {emailId , role} = data
@@ -19,13 +19,13 @@ const userAuth = async (req,res,next)=>{
     const result = await user.findOne({emailId}).select('-password');
       if(!result) 
         throw new Error('user is not present in the database')
-
+ 
     const isBlocked = await client.exists(`token:${token}`)
        if(isBlocked)
           throw new Error("Please Login Your Token is expired")
 
   req.result= result 
-  req.emailId = emailId
+  req.emailId = emailId  
   
   next();  
 

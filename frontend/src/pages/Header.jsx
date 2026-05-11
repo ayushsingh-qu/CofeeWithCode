@@ -1,56 +1,9 @@
 import { useState } from 'react'
-import {Menu , LogOut , User, Search ,Bell , BookOpen, Home, LayoutDashboard, BrainCircuit, Code ,ArrowRight} from 'lucide-react'
+import {Menu , LogOut , User, Search ,Bell , BookOpen, Home, LayoutDashboard, BrainCircuit, Code ,ArrowRight, Code2} from 'lucide-react'
 import {useSelector , useDispatch } from 'react-redux'
 import {useNavigate ,NavLink, Navigate, Link ,Outlet} from 'react-router'
 import { logoutUser } from '../AuthSlice'
-import Footer from './Footer'
-
-const NavList = () => {
-
-  const items = [
-    { name: "Practice", path: "/practice", icon: Code },
-    { name: "Notes", path: "/notes", icon: BookOpen },
-    { name: "Home", path: "/", icon: Home },
-    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { name: "AskAI", path: "/askai", icon: BrainCircuit }
-  ]
-
-  return (
-    <ul className="flex justify-center gap-8 lg:w-[60%] w-full mx-auto mt-0
-   bg-(--bg-head) border border-[#3A2A21]
-    rounded-b-3xl h-10 items-center shadow-lg text-[#F5EDE6]">
-
-      {items.map((item, i) => {
-
-        const Icon = item.icon
-       
-
-        return (
-          <NavLink
-            key={i}
-            to={item.path}
-            className={({ isActive }) =>
-              `relative flex items-center gap-2 cursor-pointer font-medium tracking-wide
-              transition group hover:text-(--sc) hover:border-b-(--sc) hover:bg-[#3A2A21]/40 px-2 py-1 rounded-md
-              ${isActive ? "text-(--sc)" : ""}
-              after:absolute after:left-0 after:-bottom-1 after:h-0.5
-              after:bg-(--sc) after:transition-all after:duration-300
-              ${isActive ? "after:w-full" : "after:w-0 group-hover:after:w-full"}`
-            }
-          >
-            <Icon
-              size={18}
-              className="transition group-hover:text-(--sc)"
-            />
-
-            {item.name}
-
-          </NavLink>
-        )
-      })}
-    </ul>
-  )
-}
+import NavList from '../components/NavList'
 
 const SearchBar = () => {
 
@@ -61,11 +14,11 @@ const SearchBar = () => {
   }
 
   return (
-    <div className="relative">
+    <div className="relative ">
 
       <Search
-        size={18}
-        className="absolute left-3 top-1/2 -translate-y-1/2 text-[#C9B8A6]"
+        size={15}
+        className="absolute left-3 top-1/2 -translate-y-1/2 text-(--primary-color)"
       />
 
       <input
@@ -73,11 +26,7 @@ const SearchBar = () => {
         value={query}
         onChange={handleSearch}
         placeholder="Search problems..."
-        className="bg-[#2A1F18] border border-[#3A2A21]
-        text-[#F5EDE6] pl-9 pr-3 py-2
-        rounded-xl outline-none
-        focus:border-[#E67A2E]
-        w-64 transition shadow-md"
+        className="bg-(--bg-card3) border border-(--base-border) text-(--text-muted) pl-9 pr-3 py-2 rounded-xl outline-none focus:border-(--primary-color) w-50 transition shadow-md "
       />
 
     </div>
@@ -104,23 +53,18 @@ const Profile = ()=>{
         >
 
           <div
-            className="bg-(--pc)
-            text-black w-10 rounded-full
-            ring ring-[#3A2A21] ring-offset-2
-            font-bold flex items-center justify-center
-            hover:scale-105 transition shadow-lg"
-          >
+            className="bg-linear-to-b from-zinc-800 via-black to-zinc-800 text-(--text-title) text-2xl w-8 md:w-12 rounded-full ring-1 ring-(--primary-color) font-bold flex items-center justify-center hover:scale-105 transition shadow-lg">
             {avatar}
           </div>
 
         </div>
 
-        <ul className="dropdown-content menu bg-[#2A1F18] text-[#F5EDE6]
-        rounded-xl w-56 p-3 shadow-xl border border-[#3A2A21]">
+        <ul className="dropdown-content menu bg-(--bg-card1) text-(--text-heading)
+        rounded-xl w-56 p-3 shadow-xl ">
 
-          <div className="px-2 pb-2 border-b border-[#3A2A21]">
+          <div className="px-2 pb-2 border-b border-(--base-border)">
             <p className="font-semibold">{user?.firstName}</p>
-            <p className="text-sm text-[#C9B8A6]">{user?.emailId}</p>
+            <p className="text-sm text-(--text-body)">{user?.emailId}</p>
           </div>
 
           <li>
@@ -157,10 +101,12 @@ const GetGreeting = () => {
     }
   
     return(
-      <div className="flex-1 text-start text-2xl font-semibold text-[#F5EDE6] md:block hidden ml-5">
-
-        {Greet()},  
-        <span className="text-[#E67A2E] ml-1">
+      <div className=" w-full text-xl bg-(--bg-card3) py-1 text-center rounded-2xl font-semibold text-(--text-heading)">
+        <div>
+         {Greet()},
+        </div>
+          
+        <span className="text-(--primary-color)">
           {user?.firstName}
         </span>
 
@@ -171,7 +117,9 @@ const GetGreeting = () => {
 }
 
 const SideBar = ()=>{
-  return(  <div className="drawer w-10">
+  return(  
+       <div className=' md:hidden block'>
+        <div className="drawer w-10">
 
         <input id="my-drawer-1" type="checkbox" className="drawer-toggle" />
 
@@ -179,10 +127,8 @@ const SideBar = ()=>{
 
           <label
             htmlFor="my-drawer-1"
-            className="btn bg-[#2A1F18] hover:bg-[#3A2A21]
-            text-[#F5EDE6] rounded-xl border-none shadow-md"
-          >
-            <Menu strokeWidth={3}/>
+            className="btn bg-(--bg-card3) text-(--text-body) rounded-xl border-none shadow-md">
+            <Menu strokeWidth={2}/>
           </label>
 
         </div>
@@ -191,66 +137,59 @@ const SideBar = ()=>{
 
           <label htmlFor="my-drawer-1" className="drawer-overlay"></label>
 
-          <ul className="menu bg-[#1A1410] text-[#F5EDE6] min-h-full w-60 p-4 space-y-2">
+          <ul className="menu bg-(--bg-main) text-(--body) h-full w-60 py-4 space-y-2">
+            <h1><GetGreeting/></h1>
 
-            <li className="hover:bg-[#2A1F18] rounded-lg">Practice</li>
-            <li className="hover:bg-[#2A1F18] rounded-lg">Notes</li>
-            <li className="hover:bg-[#2A1F18] rounded-lg">Dashboard</li>
-
+            <div className=' border-t-2 border-(--base-border) mt-2 py-5 px-3'>
+              <NavList/>
+            </div>
+           
           </ul>
 
         </div>
 
-      </div>)
+      </div>
+       </div>
+      
+      )
 }
 
 const Logo = ()=>{
   return(
     <Link to={'/'}>
-    <div className=' h-12 w-30 m-0 md:block hidden'>
-      <img 
-        src="/logo2.png" 
-        alt="logo"
-        className=' m-0 p-1 h-12 w-30 bg-(--pc)/50 rounded-2xl cursor-pointer'
-
-         />
+    <div className=' m-0 md:block hidden'>
+         <h1 className='text-2xl flex items-center gap-2 px-4 py-1  rounded-2xl glow-text'>
+          CoffeeWithCode <span className='mt-1.5 '><Code2/></span>
+         </h1>
 
     </div></Link>
     
   )
 }
 
-
-
 const Header = () => {
+ return (
+    <div className=' w-full flex backdrop-blur-2xl justify-between items-center fixed z-100 mt-0 md:py-4 py-2 px-4 shadow-2xl md:grid grid-cols-6'>
 
-  return (
-    <>  
-    <div className=' fixed w-full m-0 p-0 z-100'>
-    <div className=" flex h-15 w-full justify-center items-center backdrop-blur-2xl border-b border-[#3A2A21]  shadow-md px-4">
-     <Logo/>
-     <GetGreeting/>
-  <div className="flex items-center gap-4">
-     <SearchBar/>
-     <Bell/>
-     <Profile/>
-  </div>
-    </div>
+     <div className=' col-span-1'>
+      <SideBar/>
+      <Logo/>
+     </div>
 
-    <div className=' flex mt-0 mx-auto lg:w-[90%]'>   
-          <NavList/>
-    </div>
-    
-     
-   
-  </div>
-   <div className=' lg:w-[90%] items-center pt-30 mx-auto'>
-     <Outlet/>
-   </div>
-  <Footer/>
-    </>
-  )
+     <div className=' mx-auto md:block hidden col-span-4'>
+             <NavList/>
+     </div>
+
+     <div className='flex gap-4 items-center justify-end-safe mx-2 col-span-1'>
+      <Bell/>
+      <Profile/>
+     </div>
+
+    </div>  
+ )
+  
 }
 
 
-export default Header
+export default Header 
+

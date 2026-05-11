@@ -67,9 +67,7 @@ const adminRegister = async (req,res)=>{
 
 const login = async (req,res)=>{
  try{
-  await logValid(req.body)
-  const {emailId} = req.body
-  const users = await user.findOne({emailId})
+  const users = await logValid(req.body)
 
   const token = users.getJWT();
   const reply = {

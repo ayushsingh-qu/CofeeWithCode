@@ -1,18 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
 
-:root{
-  --pc:#ffb74d;
-  --sc:#E67A2E;
-  --bb:#3A2A21;
-  --bgm:#1A1410;
-  --bgh:#2A1F18;
-  --text-main:#ffffff;
+:root {
+  --bg-main: #0b0b0f;
+  --bg-head: #14141b;
+  --bg-card1: #181820;
+  --bg-card2: #22222c;
+  --bg-card3: #101016;
+  --bg-card:linear-gradient(to bottom,#18181b 0%,#000000 50%,#18181b 100%);
+
+  --bg-btn1: linear-gradient(135deg, #ff8a00, #ffb347);
+  --bg-btn2: linear-gradient(135deg, #1b1b24, #252532);
+
+  --text-title: #ffffff;
+  --text-heading: #f3f4f6;
+  --text-body: #b6b8c4;
+  --text-muted: #7c7f8f;
+
+  --text-glow: rgba(255, 138, 0, 0.35);
+
+  --base-border: #2a2a36;
+
+  --primary-color: #ff8a00;
+  --secondary-color: #8bcf2f;
 }
 
+
+.primary-btn{
+  background-image: linear-gradient(135deg, #fb923c, #9a3412);
+  transition: 0.5s;
+ 
+}
+
+.primary-btn:hover{
+  background-image: linear-gradient(135deg, #503d2b, #9a3412);
+  transform: scale(1.02);
+}
+
+
+
 body{
+  margin: 0px;
+  width: 100%;
+  padding: 0px;
   min-height:100vh;
-  background: #1A1410;
+  background: var(--bg-main);
+}
+
+.glow-text {
+  color: var(--primary-color);
+  text-shadow: 0 0 8px var(--primary-color);
 }
 
 /* Hide scrollbar */
@@ -23,4 +61,5 @@ body{
 .no-scrollbar {
   -ms-overflow-style: none;  /* IE & Edge */
   scrollbar-width: none;     /* Firefox */
-}
+}   
+

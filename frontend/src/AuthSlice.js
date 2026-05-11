@@ -56,7 +56,7 @@ export const logoutUser = createAsyncThunk(
       return null
     }catch (error) {
        return rejectWithValue(
-         error.response?.data || { message: "Something went wrong" }
+         error.response?.data || { message: "Something went wrong" }   
        );
       }
   }

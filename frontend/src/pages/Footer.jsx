@@ -2,13 +2,8 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="
-      bottom-0 left-0 w-full h-10
-      bg-(--bgh)/60 backdrop-blur-md
-      border-t border-(--bb)
-      flex items-center justify-between px-6
-      text-sm text-[#E6D3C5] mt-10
-    ">
+    <footer className="w-full h-10 mb-0 bg-(--bg-head)/60 backdrop-blur-md border-t border-(--base-border) flex items-center justify-between px-6
+      text-sm text-(--text-main) mt-6 ">
       
    
       <p className="tracking-wide">
@@ -22,13 +17,13 @@ const Footer = () => {
 
 
       <div className="flex gap-4">
-        <a href="#" className="hover:text-orange-400 transition">
+        <a href="#" className="hover:text-(--primary-color) transition">
           Privacy
         </a>
-        <a href="#" className="hover:text-orange-400 transition">
+        <a href="#" className="hover:text-(--primary-color) transition">
           Terms
         </a>
-        <a href="#" className="hover:text-orange-400 transition">
+        <a href="#" className="hover:text-(--primary-color) transition">
           Contact
         </a>
       </div>

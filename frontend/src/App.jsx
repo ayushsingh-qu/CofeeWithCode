@@ -13,6 +13,9 @@ import DashBoard from './pages/DashBoard.jsx'
 import Notes from './pages/Notes.jsx'
 import AskAi from './pages/AskAi.jsx'
 import AdminPannel from './pages/AdminPannel.jsx'
+import CodeEditor from './pages/CodeEditor.jsx'
+import Layout from './pages/Layout.jsx'
+
 
 
 
@@ -29,38 +32,26 @@ useEffect(()=>{
 },[isAuthenticated])
 
   if (loading) return <Loading />
-  if(role=='admin'){
+  
     return(
-       <Routes>
-      <Route path='/' element={isAuthenticated ? <Header /> : <Navigate to='/signup' />}> 
-          <Route path='' element={<AdminPannel />} />
-          <Route path='practice' element={<Practice />} />
-          <Route path='dashboard' element={<DashBoard />} />
-          <Route path='notes' element={<Notes />} />
-          <Route path='askai' element={<AskAi />} />
-      </Route>
+      <Routes>
+  <Route path='/' element={isAuthenticated ? <Layout/> : <Navigate to='/signup' />}> 
     
+    <Route path='' element={role === 'admin' ? <AdminPannel /> : <Homepage />} />
+    <Route path='practice' element={<Practice />} /> 
+    <Route path='dashboard' element={<DashBoard />} />
+    <Route path='learn' element={<Notes />} />
+  
+  </Route>
+  <Route path='/askai' element={isAuthenticated?<AskAi />:<Navigate to={'/signup'}/> } />
+  <Route path='/practice/:id' element={isAuthenticated?<CodeEditor />:<Navigate to={'/signup'}/> } />
 
-    <Route path='/Login' element={isAuthenticated?<Navigate to={'/'}/>:<Login></Login>}></Route>
-    <Route path='/Signup' element={isAuthenticated?<Navigate to={"/"}/>:<Signup></Signup>}></Route>
-   </Routes>
+  <Route path='/login' element={isAuthenticated ? <Navigate to='/' /> : <Login />} />
+  <Route path='/signup' element={isAuthenticated ? <Navigate to='/' /> : <Signup />} />
+</Routes>
     );
-  }
-  return (
-   <Routes>
-      <Route path='/' element={isAuthenticated ? <Header /> : <Navigate to='/signup' />}> 
-          <Route path='' element={<Homepage />} />
-          <Route path='practice' element={<Practice />} />
-          <Route path='dashboard' element={<DashBoard />} />
-          <Route path='notes' element={<Notes />} />
-          <Route path='askai' element={<AskAi />} />
-      </Route>
-    
-
-    <Route path='/Login' element={isAuthenticated?<Navigate to={'/'}/>:<Login></Login>}></Route>
-    <Route path='/Signup' element={isAuthenticated?<Navigate to={"/"}/>:<Signup></Signup>}></Route>
-   </Routes>
-  )
+  
+ 
 } 
 
 export default App

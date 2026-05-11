@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axiosClint from '../utils/AxiosClint'
+import { Link } from 'react-router'
+import { ArrowRight } from 'lucide-react'
 
 const Practice = () => {
 
@@ -26,18 +28,17 @@ const Practice = () => {
 
     fetchQuestions()
   }, [])
-
-  return (
-    <div className="p-4">
-
-      <h1 className="text-xl text-[#E6D3C5] mb-4">
+  return ( 
+  <div>
+      <h1 className="text-xl text-(--text-title) my-4 border-l-4 border-(--primary-color) px-4">
         Practice Section
       </h1>
 
-      {/* Loading */}
+      <div className="p-4  border-l-4 border-(--bb)">
+
+      
       {loading && <p className="text-[#C89B7B]">Loading...</p>}
 
-      {/* Error */}
       {error && <p className="text-red-400">{error}</p>}
 
       {/* Question List */}
@@ -45,52 +46,44 @@ const Practice = () => {
         {!loading && questions.map((q) => (
           <div
             key={q._id}
-            className="
-              bg-[#2A1F18]/60 backdrop-blur-md
-              border border-[#3A2A21]
-              rounded-xl p-4
-              flex justify-between items-center
-            "
-          >
+            className="shadow-2xl rounded-xl px-4 py-2 flex justify-between items-center"
+            style={{ background: "var(--bg-card)" }}>
             {/* Left */}
             <div>
-              <h2 className="text-[#F5E6D3] font-medium">
+              <h2 className="text-(--text-title) font-medium">
                 {q.title}
               </h2>
 
-              <p className="text-xs text-[#C89B7B]">
-                {q.difficulty}
-              </p>
-
               {/* Tags */}
               <div className="flex gap-2 mt-1 flex-wrap">
+
+              <p className="text-sm text-white bg-green-600 px-2 py-0.5 rounded-md">
+                {q.difficulty}
+              </p>
                
                   <span
-                    className="
-                      text-xs px-2 py-0.5
-                      bg-orange-500/20 text-orange-300
-                      rounded-md
-                    "
-                  >
-                    {q.tags}
+                    className="text-sm px-2 py-0.5 bg-(--primary-color)/20 text-(--text-body) rounded-md">
+                    {q.tags} 
                   </span>
                
               </div>
             </div>
 
             {/* Right */}
-            <button className="
-              px-3 py-1 rounded-lg
-              bg-orange-500 hover:bg-orange-600
-              text-white text-sm
-            ">
-              Solve
+         <Link to={`/practice/${q._id}`}>
+              <button className=" flex gap-2 px-3 py-2 rounded-xl shadow-2xl bg-orange-500 hover:bg-orange-600 text-white text-sm">
+              Solve  <ArrowRight size={20}/>
             </button>
+         </Link>
+            
           </div>
         ))}
       </div>
 
     </div>
+  </div>
+    
+   
   )
 }
 

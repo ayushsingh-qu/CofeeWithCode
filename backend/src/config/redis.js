@@ -7,9 +7,9 @@ const client = createClient({
         host: process.env.redis_url,
         port: process.env.redis_port
     }
-});
-    
-       
+}); 
+     
+  
      
 
 export {client}
