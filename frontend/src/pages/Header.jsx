@@ -159,7 +159,7 @@ const Logo = ()=>{
     <Link to={'/'}>
     <div className=' m-0 md:block hidden'>
          <h1 className='text-2xl flex items-center gap-2 px-4 py-1  rounded-2xl glow-text'>
-          CoffeeWithCode <span className='mt-1.5 '><Code2/></span>
+          CodeWithCoffee <span className='mt-1.5 '><Code2/></span>
          </h1>
 
     </div></Link>

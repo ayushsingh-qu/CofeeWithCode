@@ -50,4 +50,4 @@ AuthRouter.get('/check',userAuth,(req,res)=>{
   
 })
 
-export {AuthRouter} 
+export {AuthRouter}   

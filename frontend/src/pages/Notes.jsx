@@ -1,119 +1,67 @@
-import React, { useEffect, useState } from "react";
-import { BookOpen, Code, GitBranch, Layers, Database, Cpu, Network, Search, Binary, Braces } from "lucide-react";
+import React from "react";
+import { BookOpen, ArrowRight, Clock3, User2, Layers3,} from "lucide-react";
 import NotesCard from "../components/NotesCard";
+import axiosClint from "../utils/AxiosClint";
+import { useState,useEffect } from "react";
+import { Link } from "react-router";
 
 
-const fetchTopics = () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve([
-        {
-          id: 1,
-          name: "Arrays",
-          description: "Learn basics to advanced array problems",
-          subtopics: ["Traversal", "Prefix Sum", "Kadane"],
-          progress: 80,
-          icon: Layers,
-        },
-        {
-          id: 2,
-          name: "Binary Search",
-          description: "Efficient searching techniques",
-          subtopics: ["Lower Bound", "Upper Bound", "Search Space"],
-          progress: 60,
-          icon: Search,
-        },
-        {
-          id: 3,
-          name: "Recursion",
-          description: "Solve problems using recursion",
-          subtopics: ["Base Case", "Backtracking"],
-          progress: 40,
-          icon: Code,
-        },
-        {
-          id: 4,
-          name: "Dynamic Programming",
-          description: "Optimize problems using DP",
-          subtopics: ["Memoization", "Tabulation"],
-          progress: 30,
-          icon: Cpu,
-        },
-        {
-          id: 5,
-          name: "Graphs",
-          description: "Graph traversal and algorithms",
-          subtopics: ["BFS", "DFS", "Shortest Path"],
-          progress: 20,
-          icon: Network,
-        },
-        {
-          id: 6,
-          name: "Trees",
-          description: "Binary trees and BST",
-          subtopics: ["Traversal", "Height", "Diameter"],
-          progress: 50,
-          icon: GitBranch,
-        },
-        {
-          id: 7,
-          name: "Stacks",
-          description: "LIFO data structure",
-          subtopics: ["Next Greater", "Balanced Parentheses"],
-          progress: 70,
-          icon: Braces,
-        },
-        {
-          id: 8,
-          name: "Queues",
-          description: "FIFO data structure",
-          subtopics: ["Deque", "Circular Queue"],
-          progress: 55,
-          icon: Database,
-        },
-        {
-          id: 9,
-          name: "Bit Manipulation",
-          description: "Solve using bits",
-          subtopics: ["XOR", "Bitmasking"],
-          progress: 25,
-          icon: Binary,
-        },
-        {
-          id: 10,
-          name: "Linked List",
-          description: "Pointers and linked nodes",
-          subtopics: ["Reverse", "Cycle Detection"],
-          progress: 65,
-          icon: BookOpen,
-        },
-      ]);
-    }, 800);
-  });
-};
 
-
-const Notes = ()=> {
-  const [topics, setTopics] = useState(null);
+const Notes = () => {
+  const [notes, setNotes] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
 
   useEffect(() => {
-    fetchTopics().then(setTopics);
-  }, []);
+    const fetchNotes = async () => {
+      try {
+        const response = await axiosClint.get('/notes')
+        console.log(response.data)
 
-  if (!topics) return <p className="p-6">Loading topics...</p>;
+        // agar response.data direct array hai
+        setNotes(response.data.data)
+
+      } catch (err) {
+        console.error(err)
+        setError("Failed to fetch questions")
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchNotes()
+  }, [])
+
 
   return (
-    <div className="min-h-screen p-6">
-      <h1 className="text-xl font-semibold mb-6 px-4 border-l-4 border-(--primary-color)">DSA Notes</h1>
+    <div className="min-h-screen px-4 sm:px-6 lg:px-10 py-10">
+      
+   
+      <div className="max-w-7xl mx-auto mb-12">
+        <div className="flex items-center gap-3 mb-4">
+          <Layers3 className="text-(--primary-color)" size={34} />
+          <h1 className="text-4xl sm:text-5xl font-black text-(--text-title)">
+            Notes Library
+          </h1>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {topics.map((topic) => (
-          <NotesCard key={topic.id} topic={topic} />
+        <p className="text-zinc-400 text-base sm:text-lg max-w-2xl">
+          Master DSA concepts with structured learning notes with progress tracking      
+        </p>
+      </div>
+       
+
+        {loading && <p className="text-[#C89B7B]">Loading...</p>}
+        {error && <p className="text-red-400">{error}</p>}
+
+   
+      <div className="max-w-7xl mx-auto grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {notes.map((note) => (
+          <NotesCard key={note._id} note={note} />
         ))}
       </div>
     </div>
   );
-}
+};
 
-
-export default Notes
+export  default Notes;

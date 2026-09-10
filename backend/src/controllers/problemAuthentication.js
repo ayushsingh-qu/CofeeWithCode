@@ -55,14 +55,8 @@ const createProblem = async (req, res) => {
   }
 }
 
-const updateProblem = async (req, res) => {
-
-}
-
 const deleteProblem = async (req, res) => {
-
   const { id } = req.params
-
   try {
     if (!id)
       return res.status(400).send("id is not present")
@@ -157,4 +151,4 @@ const allSubmission = async (req, res) => {
   }
 }
 
-export { createProblem, deleteProblem, updateProblem, getAllProblem, getProblem, getSolvedProblem, allSubmission }
+export { createProblem, deleteProblem, getAllProblem, getProblem, getSolvedProblem, allSubmission }

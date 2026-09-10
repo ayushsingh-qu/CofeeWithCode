@@ -15,7 +15,7 @@ const NavList = () => {
 
   return (
     <div className='backdrop-blur-2xl bg-linear-to-b from-zinc-800 via-black to-zinc-800 shadow-2xl rounded-4xl py-2 px-4 '>
-      <ul className="flex md:flex-row flex-col justify-evenly px-4 gap-2 w-full mx-auto mt-0  items-center  text-(--text-heading) ">
+      <ul className="flex md:flex-row flex-col justify-evenly gap-2 w-full mx-auto mt-0  items-center  text-(--text-heading) ">
 
       {items.map((item, i) => {
 
@@ -26,13 +26,13 @@ const NavList = () => {
             key={i}
             to={item.path}
             className={({ isActive }) =>
-              `relative flex items-center rounded-4xl cursor-pointer font-medium tracking-wide group hover:text-(--primary-color) w-full px-6 py-3 md:py-2 bg-(--secondary-color)/10 md:bg-transparent transition-all duration-500 ease-out hover:scale-105 hover:translate-y-1 hover:shadow-2xl gap-2 hover:rotate-x-360
+              `relative flex items-center rounded-4xl cursor-pointer font-medium tracking-wide group hover:text-(--primary-color) w-full px-6 py-3 md:py-2 bg-(--secondary-color)/10 md:bg-transparent transition-all duration-500 ease-out hover:scale-105 hover:translate-y-1 hover:shadow-2xl gap-2 
               ${isActive ? "text-(--primary-color)" : ""}`
             }
           >
             <Icon
               size={18}
-              className="transition group-hover:text-(--primary-color)"
+              className="transition group-hover:text-(--primary-color) hover:rotate-y-180"
             />
 
             {item.name}

@@ -1,15 +1,13 @@
 import express from 'express'
 import { adminAuth } from '../middelWare/adminAuth.js'
 import { userAuth } from '../middelWare/userAuth.js'
-import { createProblem, updateProblem, deleteProblem, getAllProblem, getProblem, getSolvedProblem, allSubmission } from '../controllers/problemAuthentication.js'
+import { createProblem, deleteProblem, getAllProblem, getProblem, getSolvedProblem, allSubmission } from '../controllers/problemAuthentication.js'
 
 const problemRouter = express.Router()
 
 //Create a problem only admin
 problemRouter.post('/create', adminAuth, createProblem)
 
-//update a problem only admin
-problemRouter.patch('/update/:id', adminAuth, updateProblem)
 
 // //delete a problem only admin
 problemRouter.delete('/delete/:id', adminAuth, deleteProblem)

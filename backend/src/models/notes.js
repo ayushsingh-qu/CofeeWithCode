@@ -18,39 +18,6 @@ const notesSchema = new Schema({
      required:true
   },
 
-  video:[{
-    url:{
-      type:String, // Cloudinary video URL
-      required:true
-    },
-
-    public_id:{
-      type:String,
-      required:true
-    },
-
-    thumbnail:{
-      url:{
-      type:String, 
-      required:true
-    },
-
-    public_id:{
-      type:String 
-    }
-  },
-
-   duration:{
-     type:Number // seconds
-  }
-}],
-
-
-  difficulty:{
-    type:String,
-    enum:["easy","medium","hard"],
-    default:"easy"
-  },
 
   createdBy:{
     type:Schema.Types.ObjectId,
@@ -84,6 +51,6 @@ const notesSchema = new Schema({
 notesSchema.index({ title: "text", description: "text" });
 notesSchema.index({ tags: 1 });
 
-const Notes = mongoose.model("Notes", notesSchema);
+const notes = mongoose.model("Notes", notesSchema);
 
-export { Notes };
+export { notes };

@@ -15,6 +15,7 @@ import AskAi from './pages/AskAi.jsx'
 import AdminPannel from './pages/AdminPannel.jsx'
 import CodeEditor from './pages/CodeEditor.jsx'
 import Layout from './pages/Layout.jsx'
+import NotesPage from './pages/NotesPage.jsx'
 
 
 
@@ -45,6 +46,8 @@ useEffect(()=>{
   </Route>
   <Route path='/askai' element={isAuthenticated?<AskAi />:<Navigate to={'/signup'}/> } />
   <Route path='/practice/:id' element={isAuthenticated?<CodeEditor />:<Navigate to={'/signup'}/> } />
+  <Route path='/notes/:id' element={isAuthenticated?<NotesPage />:<Navigate to={'/signup'}/> } />
+
 
   <Route path='/login' element={isAuthenticated ? <Navigate to='/' /> : <Login />} />
   <Route path='/signup' element={isAuthenticated ? <Navigate to='/' /> : <Signup />} />

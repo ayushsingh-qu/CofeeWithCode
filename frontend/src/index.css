@@ -3,17 +3,17 @@
 @plugin "daisyui";
 
 :root {
-  --bg-main: #0b0b0f;
+  --bg-main: #101010;
   --bg-head: #14141b;
   --bg-card1: #181820;
   --bg-card2: #22222c;
   --bg-card3: #101016;
-  --bg-card:linear-gradient(to bottom,#18181b 0%,#000000 50%,#18181b 100%);
+  --bg-card:linear-gradient(to bottom,#202022d3 0%,#000000 50%,#18181b 100%);
 
   --bg-btn1: linear-gradient(135deg, #ff8a00, #ffb347);
   --bg-btn2: linear-gradient(135deg, #1b1b24, #252532);
 
-  --text-title: #ffffff;
+  --text-title: #f9f3cadd;
   --text-heading: #f3f4f6;
   --text-body: #b6b8c4;
   --text-muted: #7c7f8f;
@@ -22,7 +22,7 @@
 
   --base-border: #2a2a36;
 
-  --primary-color: #ff8a00;
+  --primary-color: #b07b3edf;
   --secondary-color: #8bcf2f;
 }
 

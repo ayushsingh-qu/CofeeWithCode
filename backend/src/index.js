@@ -29,8 +29,9 @@ const connections = async ()=>{
     await client.connect();
       console.log("connected to redis")
 
-    await mongoose.connect(process.env.DB_KEY)
+  await mongoose.connect(process.env.DB_KEY)
       console.log("connected to mongoose")
+   
     
    app.listen(process.env.PORT,()=>{
      console.log("server listining at port number :" + process.env.PORT)
