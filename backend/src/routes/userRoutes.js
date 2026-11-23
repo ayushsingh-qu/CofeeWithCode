@@ -1,5 +1,5 @@
 import express from 'express'
-import { register , login , logout , profile , adminRegister , deleteProfile } from '../controllers/userAuthentication.js';
+import { register , login , logout , profile , adminRegister , deleteProfile, getDashboardData } from '../controllers/userAuthentication.js';
 import { userAuth } from '../middelWare/userAuth.js';
 import { adminAuth } from '../middelWare/adminAuth.js';
 
@@ -17,11 +17,14 @@ AuthRouter.post('/logout',userAuth, logout);
 // get profile 
 AuthRouter.get('/profile',userAuth,profile);
 
+// get dashboard stats
+AuthRouter.get('/dashboard',userAuth,getDashboardData);
+
 //admin register
 AuthRouter.post('/admin',adminAuth,adminRegister);
 
 //user profile delete
-AuthRouter.delete('deleteProfile',userAuth,deleteProfile);
+AuthRouter.delete('/deleteProfile',userAuth,deleteProfile);
 
 //login se pahle user ko check karna
 AuthRouter.get('/check',userAuth,(req,res)=>{

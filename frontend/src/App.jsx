@@ -16,6 +16,7 @@ import AdminPannel from './pages/AdminPannel.jsx'
 import CodeEditor from './pages/CodeEditor.jsx'
 import Layout from './pages/Layout.jsx'
 import NotesPage from './pages/NotesPage.jsx'
+import Profile from './pages/Profile.jsx'
 
 
 
@@ -42,6 +43,7 @@ useEffect(()=>{
     <Route path='practice' element={<Practice />} /> 
     <Route path='dashboard' element={<DashBoard />} />
     <Route path='learn' element={<Notes />} />
+    <Route path='profile' element={<Profile />} />
   
   </Route>
   <Route path='/askai' element={isAuthenticated?<AskAi />:<Navigate to={'/signup'}/> } />

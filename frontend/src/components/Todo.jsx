@@ -1,20 +1,32 @@
-import React from 'react'
-import { useState } from "react";
-import { Plus, Trash2, Flame, CheckCircle, ArrowRight, CircleCheck} from "lucide-react";
+import React, { useState, useEffect } from 'react';
+import { Plus, Trash2, Check } from "lucide-react";
 
 const Todo = () => {
-  const [todos, setTodos] = useState([
-    { id: 1, text: "Solve POTD 🚀", done: false },
-  ]);
+  const [todos, setTodos] = useState(() => {
+    try {
+      const saved = localStorage.getItem("cw_daily_todos");
+      return saved ? JSON.parse(saved) : [
+        { id: 1, text: "Solve Problem of the Day", done: false },
+        { id: 2, text: "Review 1 DSA Pattern Note", done: false },
+      ];
+    } catch {
+      return [{ id: 1, text: "Solve Problem of the Day", done: false }];
+    }
+  });
 
   const [input, setInput] = useState("");
 
-  const addTodo = () => {
+  useEffect(() => {
+    localStorage.setItem("cw_daily_todos", JSON.stringify(todos));
+  }, [todos]);
+
+  const addTodo = (e) => {
+    if (e) e.preventDefault();
     if (!input.trim()) return;
 
     const newTodo = {
       id: Date.now(),
-      text: input,
+      text: input.trim(),
       done: false,
     };
 
@@ -24,80 +36,75 @@ const Todo = () => {
 
   const toggleTodo = (id) => {
     setTodos(
-      todos.map(todo =>
+      todos.map((todo) =>
         todo.id === id ? { ...todo, done: !todo.done } : todo
       )
     );
   };
 
   const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id));
+    setTodos(todos.filter((todo) => todo.id !== id));
   };
 
   return (
-    <div className=" h-full px-4 py-2 rounded-2xl"
-    style={{ background: "var(--bg-card)" }}>
-
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-semibold text-(--sc)">
-          Todo List
-        </h1>
-
-        <button
-          onClick={addTodo}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl 
-          bg-(--sc) hover:bg-(--sc)/75 text-white shadow-md transition"
-        >
-          <Plus size={18} />
-          Add
-        </button>
+    <div className="p-5 rounded-xl border border-(--base-border) bg-(--bg-card1) flex flex-col justify-between h-full space-y-3">
+      <div className="flex justify-between items-center">
+        <div>
+          <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
+            Daily Study Goals
+          </h3>
+          <p className="text-xs text-(--text-muted)">Track your personal practice checklist</p>
+        </div>
+        <span className="text-xs text-(--text-muted)">
+          {todos.filter((t) => t.done).length}/{todos.length} done
+        </span>
       </div>
 
-      {/* Input */}
-      <input
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder="Add a task..."
-        className="w-full mb-3 px-3 py-2 rounded-xl 
-        bg-[#2a1f18]/60 border border-(--bb)
-        text-(--text-muted) placeholder-[#a68b76]
-        outline-none"
-      />
+      <form onSubmit={addTodo} className="flex gap-2">
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Add a daily practice goal..."
+          className="flex-1 px-3 py-1.5 rounded-lg border border-(--base-border) bg-[#0e121c] text-xs text-white placeholder-slate-500 outline-none focus:border-orange-500 transition"
+        />
+        <button
+          type="submit"
+          className="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-medium transition flex items-center gap-1"
+        >
+          <Plus size={14} /> Add
+        </button>
+      </form>
 
-      <div className="overflow-y-scroll h-64 no-scrollbar">
-        {todos.map(todo => (
+      <div className="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar">
+        {todos.map((todo) => (
           <div
             key={todo.id}
-            className="flex items-center justify-between p-3 rounded-xl mt-2 bg-(--bgh) backdrop-blur-xl border border-(--bb) hover:border-(--sc) transition text-sm text-(--text-muted)"
+            className="flex items-center justify-between p-2 rounded-lg border border-(--base-border) bg-(--bg-card2)/40 text-xs transition hover:border-slate-700"
           >
-
-            <div className="flex items-center gap-3">
-
-
-              <button
-                onClick={() => toggleTodo(todo.id)}
-                className={` rounded-[50%] border 
-                ${todo.done
-                    ? "bg-green-100 "
-                    : "border-gray-400 p-2 border-2"}`}
+            <button
+              onClick={() => toggleTodo(todo.id)}
+              className="flex items-center gap-2 text-left flex-1 min-w-0"
+            >
+              <div
+                className={`w-4 h-4 rounded flex items-center justify-center border transition ${
+                  todo.done
+                    ? "bg-emerald-500 border-emerald-500 text-white"
+                    : "border-slate-600 hover:border-orange-400"
+                }`}
               >
-               
-                {todo.done && <CircleCheck strokeWidth={3} size={20} className='text-green-600'/>}
-              </button>
-
-              <span
-                className={`text-(--text-main) text-xs ${todo.done ? "line-through opacity-50 " : ""
-                  }`}
-              >
+                {todo.done && <Check size={11} />}
+              </div>
+              <span className={`truncate text-xs ${todo.done ? "line-through text-slate-500" : "text-slate-200"}`}>
                 {todo.text}
               </span>
-            </div>
+            </button>
 
             <button
               onClick={() => deleteTodo(todo.id)}
-              className="text-[#d6bfa7] hover:text-red-400"
+              className="text-slate-500 hover:text-rose-400 p-1 transition"
+              title="Delete goal"
             >
-              <Trash2 size={18} />
+              <Trash2 size={13} />
             </button>
           </div>
         ))}
@@ -106,5 +113,5 @@ const Todo = () => {
   );
 };
 
-export default Todo
+export default Todo;
 

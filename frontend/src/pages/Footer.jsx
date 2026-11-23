@@ -1,33 +1,24 @@
 import React from "react";
+import { Link } from "react-router";
 
 const Footer = () => {
   return (
-    <footer className="w-full h-10 mb-0 bg-(--bg-head)/60 backdrop-blur-md border-t border-(--base-border) flex items-center justify-between px-6
-      text-sm text-(--text-main) mt-6 ">
-      
-   
-      <p className="tracking-wide">
-        © {new Date().getFullYear()} CoffeeWithCode
+    <footer className="w-full border-t border-(--base-border) bg-(--bg-head)/40 py-4 px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-(--text-muted)">
+      <p>
+        © {new Date().getFullYear()} CoffeeWithCode • Built for long-term mastery
       </p>
 
-
-      <p className="hidden md:block text-[#C89B7B]">
-        Code. Brew. Repeat ☕
-      </p>
-
-
-      <div className="flex gap-4">
-        <a href="#" className="hover:text-(--primary-color) transition">
-          Privacy
-        </a>
-        <a href="#" className="hover:text-(--primary-color) transition">
-          Terms
-        </a>
-        <a href="#" className="hover:text-(--primary-color) transition">
-          Contact
-        </a>
+      <div className="flex items-center gap-4">
+        <Link to="/practice" className="hover:text-white transition">
+          Problems
+        </Link>
+        <Link to="/learn" className="hover:text-white transition">
+          Notes
+        </Link>
+        <Link to="/dashboard" className="hover:text-white transition">
+          Dashboard
+        </Link>
       </div>
-
     </footer>
   );
 };

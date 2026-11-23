@@ -1,50 +1,40 @@
-import React from 'react'
-import { BookOpen, Home, LayoutDashboard, BrainCircuit, Code , Icon } from 'lucide-react'
-import {NavLink} from 'react-router'
-
+import React from 'react';
+import { BookOpen, Home, LayoutDashboard, BrainCircuit, Code } from 'lucide-react';
+import { NavLink } from 'react-router';
 
 const NavList = () => {
-
   const items = [
     { name: "Home", path: "/", icon: Home },
     { name: "Practice", path: "/practice", icon: Code },
     { name: "Learn", path: "/learn", icon: BookOpen },
     { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
     { name: "AskAI", path: "/askai", icon: BrainCircuit }
-  ]
+  ];
 
   return (
-    <div className='backdrop-blur-2xl bg-linear-to-b from-zinc-800 via-black to-zinc-800 shadow-2xl rounded-4xl py-2 px-4 '>
-      <ul className="flex md:flex-row flex-col justify-evenly gap-2 w-full mx-auto mt-0  items-center  text-(--text-heading) ">
-
+    <div className="flex md:flex-row flex-col items-center gap-1 p-1 rounded-xl bg-(--bg-card1)/80 border border-(--base-border)">
       {items.map((item, i) => {
-
-        const Icon = item.icon
-
+        const Icon = item.icon;
         return (
           <NavLink
             key={i}
             to={item.path}
+            end={item.path === "/"}
             className={({ isActive }) =>
-              `relative flex items-center rounded-4xl cursor-pointer font-medium tracking-wide group hover:text-(--primary-color) w-full px-6 py-3 md:py-2 bg-(--secondary-color)/10 md:bg-transparent transition-all duration-500 ease-out hover:scale-105 hover:translate-y-1 hover:shadow-2xl gap-2 
-              ${isActive ? "text-(--primary-color)" : ""}`
+              `flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 w-full md:w-auto ${
+                isActive
+                  ? "bg-orange-500 text-white shadow-sm"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`
             }
           >
-            <Icon
-              size={18}
-              className="transition group-hover:text-(--primary-color) hover:rotate-y-180"
-            />
-
-            {item.name}
-
+            <Icon size={15} />
+            <span>{item.name}</span>
           </NavLink>
-        )
+        );
       })}
-    </ul>
     </div>
-   
-  )
-}
+  );
+};
 
-
-export default NavList
+export default NavList;

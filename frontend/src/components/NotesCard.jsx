@@ -1,87 +1,57 @@
 import React from "react";
-import { BookOpen, ArrowRight, Clock3, User2, Layers3,} from "lucide-react";
+import { BookOpen, ArrowRight, Clock3, User2 } from "lucide-react";
 import { Link } from "react-router";
-
 
 const NotesCard = ({ note }) => {
   return (
-    <div className="group relative overflow-hidden rounded-2xl backdrop-blur-xl px-4 py-3 transition-all duration-300 hover:-translate-y-2  hover:shadow-2xl " style={{ background: "var(--bg-card)" }}>
-      
-
-      <div className="absolute inset-0 bg-linear-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
-
-      <div className="relative z-10">
-    
-        <div className="flex items-start justify-between mb-4">
-          <div className="h-14 w-14 rounded-2xl bg-(--primary-color)/5 flex items-center justify-center">
-            <BookOpen className="text-(--primary-color)" size={28} />
+    <div className="p-5 rounded-xl border border-(--base-border) bg-(--bg-card1) flex flex-col justify-between transition-all duration-200 hover:border-slate-700 hover:-translate-y-0.5">
+      <div>
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="p-2.5 rounded-lg bg-orange-500/10 text-orange-400">
+            <BookOpen size={20} />
           </div>
-
-          <div className="flex items-center gap-1 text-zinc-400 text-sm">
-            <Clock3 size={16} />
-            {note.readTime}
-          </div>
+          <span className="text-xs text-(--text-muted) flex items-center gap-1">
+            <Clock3 size={12} />
+            {note.readTime || "5 min read"}
+          </span>
         </div>
 
-
-        <h2 className="text-2xl font-bold text-white mb-3 line-clamp-1">
+        <h3 className="text-lg font-semibold text-white mb-2 line-clamp-1">
           {note.title}
-        </h2>
+        </h3>
 
-     
-        <p className="text-zinc-400 text-sm leading-6 mb-5 line-clamp-3">
-          {note.description}
+        <p className="text-xs text-(--text-muted) leading-relaxed mb-4 line-clamp-2">
+          {note.description || "In-depth conceptual guide with implementation patterns."}
         </p>
 
-    
-        <div className="flex flex-wrap gap-2 mb-5">
-          {note.tags.map((tag, index) => (
+        {/* Tags */}
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {note.tags?.map((tag, index) => (
             <span
               key={index}
-              className="px-3 py-1 rounded-full text-xs font-medium bg-(--primary-color)/10 text-(--primary-color)"
+              className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#1a2030] text-slate-300 border border-slate-700/50"
             >
               #{tag}
             </span>
           ))}
         </div>
+      </div>
 
+      <div className="pt-3 border-t border-(--base-border) flex items-center justify-between">
+        <span className="text-xs text-(--text-muted)">
+          {note.isPublished ? "Official" : "Study Note"}
+        </span>
 
-        <div className="mb-5">
-          <div className="flex items-center justify-between text-sm mb-2">
-            <span className="text-zinc-400">Progress</span>
-            <span className="text-(--secondary-color) font-semibold">
-              {note.progress}%
-            </span>
-          </div>
-
-          <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-linear-to-r from-(--primary-color) to-(--secondary-color)"
-              style={{ width: `${note.progress}%` }}
-            />
-          </div>
-        </div>
-
-      
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-zinc-400 text-sm">
-            <User2 size={16} />
-            {note.createdBy}
-          </div>
-         
-     <Link to={`/notes/${note._id}`}>
-       <button className="flex items-center gap-2 bg-(--secondary-color) text-black px-4 py-2 rounded-xl font-semibold hover:scale-105 transition-all duration-300">
-            Start
-            <ArrowRight size={18} />
-          </button>
-     </Link>
-         
-        </div> 
+        <Link
+          to={`/notes/${note._id}`}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-400 hover:text-orange-300 transition"
+        >
+          Read Guide
+          <ArrowRight size={14} />
+        </Link>
       </div>
     </div>
   );
 };
 
-
-
-export  default NotesCard
+export default NotesCard;

@@ -28,7 +28,7 @@ const connections = async ()=>{
   try{
     await client.connect();
       console.log("connected to redis")
-
+  
   await mongoose.connect(process.env.DB_KEY)
       console.log("connected to mongoose")
    
